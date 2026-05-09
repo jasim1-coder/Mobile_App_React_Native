@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  --primary: #8A1538;
+  --primary-dark: #5E0E26;
+  --secondary: #FCE4EC;
+  --accent: #F8BBD0;
+  --bg: #F8F9FA;
+  --text: #1A1A1A;
+  --text-muted: #6B7280;
+  --white: #FFFFFF;
+  --shadow: 0 10px 30px rgba(138, 21, 56, 0.1);
+  --glass: rgba(255, 255, 255, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.showcase-container {
+  min-height: 100vh;
+  padding: 80px 40px;
+  background: radial-gradient(circle at top right, var(--secondary), transparent 40%),
+              radial-gradient(circle at bottom left, var(--accent), transparent 40%);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.logo-showcase {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 10px;
+  letter-spacing: -2px;
+}
+
+.tagline-showcase {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.phone-mockup {
+  position: relative;
+  width: 280px;
+  height: 580px;
+  background: #1a1a1a;
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 50px 100px -20px rgba(0,0,0,0.3), 0 30px 60px -30px rgba(0,0,0,0.3);
+  margin: 0 auto;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.phone-mockup:hover {
+  transform: translateY(-20px) rotateY(10deg);
+}
+
+.screen-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 25px;
+  background: #1a1a1a;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  z-index: 10;
+}
+
+/* Screen Content Mockups */
+.screen-welcome { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center; }
+.screen-home { background: var(--bg); }
+.screen-product { background: var(--bg); }
+
+.mock-btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.mock-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+.mock-subtitle { font-size: 0.9rem; opacity: 0.8; }
+
+.screen-label {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+/* Home Screen Mock */
+.mock-header { padding: 40px 20px 20px; background: white; }
+.mock-search { height: 40px; background: #F3F4F6; border-radius: 10px; margin-top: 15px; display: flex; align-items: center; padding: 0 15px; color: #9CA3AF; font-size: 0.8rem; }
+.mock-banner { margin: 20px; height: 120px; background: var(--primary); border-radius: 20px; padding: 20px; color: white; position: relative; overflow: hidden; }
+.mock-banner-title { font-size: 1.1rem; font-weight: 800; }
+.mock-cats { display: flex; gap: 10px; padding: 0 20px; overflow: hidden; }
+.mock-cat { width: 60px; height: 60px; background: white; border-radius: 15px; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+/* Product List Mock */
+.mock-tabs { display: flex; gap: 15px; padding: 20px; border-bottom: 1px solid #EEE; }
+.mock-tab { font-weight: 700; color: var(--text-muted); font-size: 0.8rem; }
+.mock-tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 5px; }
+.mock-grid-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+.mock-card { background: white; border-radius: 15px; height: 150px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 10px; }
+.mock-card-img { height: 80px; background: #F8F9FA; border-radius: 10px; margin-bottom: 10px; }
+.mock-card-price { font-weight: 800; font-size: 0.8rem; color: var(--primary); }
+
+@media (max-width: 768px) {
+  .showcase-container { padding: 40px 20px; }
+  .logo-showcase { font-size: 2rem; }
+  .mockup-grid { gap: 40px; }
+}
